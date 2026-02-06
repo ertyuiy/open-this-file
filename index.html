@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Invite</title>
+
+<style>
+/* Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Full-screen background */
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url("background.png") no-repeat center center;
+    background-size: cover; /* Fill entire screen */
+}
+
+/* Full-screen card container */
+.card {
+  background: rgba(255, 255, 255, 0.05);  /* very transparent */
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 10px;
+  padding: 10px 18px;       /* smaller padding */
+  width: 155px;             /* fixed smaller width */
+  max-width: 90%;           /* still responsive */
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: popIn 0.9s ease;
+  overflow-wrap: break-word;
+}
+
+
+/* Animations */
+@keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.heart {
+    font-size: 55px;
+    animation: heartbeat 1.5s infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+/* Text */
+h1 {
+    color: #ff4d6d;
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+p {
+    color: white;
+    font-size: 17px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    background: rgba(0,0,0,0.35);
+    padding: 10px 14px;
+    border-radius: 12px;
+    display: inline-block;
+    margin-bottom: 22px;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+button {
+    flex: 1;
+    min-width: 100px;
+    padding: 12px;
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,0.5);
+    font-size: 16px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.25);
+    color: white;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.yes {
+    background: rgba(255,77,109,0.45);
+}
+
+.yes:hover {
+    transform: scale(1.1);
+    background: rgba(230,59,92,0.8);
+}
+
+.no {
+    background: rgba(255,255,255,0.25);
+}
+
+.no:hover {
+    transform: scale(0.95);
+    background: rgba(255,255,255,0.4);
+}
+
+/* Message */
+.message {
+    display: none;
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    animation: fadeUp 0.7s ease forwards;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Small devices tweak */
+@media (max-width: 375px) {
+    .card {
+        width: 95%;
+        padding: 20px;
+    }
+
+    h1 { font-size: 22px; }
+    .heart { font-size: 48px; }
+    button { font-size: 14px; padding: 10px; }
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+    <div class="heart">❤️</div>
+    <h1>Be My Valentine?</h1>
+    <p>Would you like to go on a Valentine’s date with me?</p>
+
+    <div class="buttons" id="buttons">
+        <button class="yes" onclick="sayYes()">Yes</button>
+        <button class="no">No</button>
+    </div>
+
+    <div class="message" id="yesMessage">
+        Yay! 💕 I can’t wait to make more memories with you 😍
+    </div>
+</div>
+
+<script>
+function sayYes() {
+    document.getElementById("yesMessage").style.display = "block";
+    document.getElementById("buttons").style.display = "none";
+}
+</script>
+</body>
+</html>
